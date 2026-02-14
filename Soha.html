@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Beautiful Soha ❤️</title>
+
+<style>
+/* GLOBAL */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Georgia", serif;
+  background: #000;
+  overflow: hidden;
+  color: white;
+}
+
+/* PARALLAX BACKGROUND */
+.bg {
+  position: fixed;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  background: url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7')
+              no-repeat center/cover;
+  filter: brightness(0.45);
+  animation: bgMove 20s ease-in-out infinite alternate;
+}
+@keyframes bgMove {
+  from { transform: scale(1) translateX(0); }
+  to { transform: scale(1.1) translateX(-30px); }
+}
+
+/* FLOATING HEARTS */
+@keyframes floatHearts {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+.heart {
+  position: fixed;
+  bottom: -10vh;
+  color: #ff7aa2;
+  font-size: 28px;
+  animation: floatHearts 7s linear infinite;
+  opacity: 0.7;
+}
+
+/* MAIN CARD */
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 45px;
+  width: 700px;
+  max-width: 90%;
+  text-align: center;
+  background: rgba(255,255,255,0.08);
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(255,105,180,0.5);
+  animation: fadeIn 2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* TITLE */
+h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+  animation: heartbeat 1.5s infinite;
+  text-shadow: 0 0 25px #ff4d6d, 0 0 45px #ff0066;
+}
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* TYPEWRITER */
+.typewriter {
+  font-size: 22px;
+  width: 90%;
+  margin: 0 auto 30px auto;
+  border-right: 3px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 5s steps(40), blink 0.7s infinite;
+}
+@keyframes typing {
+  from { width: 0; }
+  to { width: 90%; }
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 40px;
+  font-size: 22px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 10px;
+}
+
+/* YES BUTTON */
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 20px #ff4d6d;
+  position: relative;
+  z-index: 10;
+}
+#yesBtn:hover {
+  transform: scale(1.15);
+}
+
+/* NO BUTTON — FLOATING AROUND */
+#noBtn {
+  background: #444;
+  color: white;
+  position: absolute;
+  padding: 14px 40px;
+  border-radius: 40px;
+  cursor: pointer;
+  z-index: 20;
+  transition: 0.1s;
+}
+
+/* SURPRISE PAGE */
+#surprisePage {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #4a0000;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: heartbeatPage 3s infinite ease-in-out;
+}
+
+/* HEARTBEAT PULSE FOR FINAL PAGE */
+@keyframes heartbeatPage {
+  0% { background-color: #4a0000; }
+  50% { background-color: #5c0000; }
+  100% { background-color: #4a0000; }
+}
+
+/* LOVE LETTER BOX */
+#finalMessage {
+  display: none;
+  font-size: 24px;
+  width: 80%;
+  max-width: 750px;
+  padding: 40px;
+  background: rgba(0,0,0,0.65);
+  border: 5px solid black;
+  border-radius: 20px;
+  line-height: 1.7;
+  text-align: left;
+  color: #ffd6e8;
+  animation: fadeIn 2s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+/* QUESTION SEPARATE */
+.valentineAsk {
+  display: block;
+  margin-top: 35px;
+  font-size: 32px;
+  color: #ffb6c1;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0;
+  animation: fadeInText 3s forwards 2s;
+}
+
+/* SIGNATURE */
+.signature {
+  display: block;
+  margin-top: 25px;
+  font-size: 22px;
+  color: #ffd6e8;
+  font-style: italic;
+  text-align: right;
+  opacity: 0;
+  animation: fadeInText 3s forwards 4s;
+}
+
+@keyframes fadeInText {
+  to { opacity: 1; }
+}
+
+/* TAP TEXT */
+#tapText {
+  font-size: 45px;
+  animation: glow 2s infinite alternate;
+  cursor: pointer;
+  color: white;
+  margin-bottom: 20px;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 35px gold; }
+}
+
+/* LOGO SEPARATE */
+.logo-wrap {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 25px;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(255,192,203,0.8);
+}
+.logo-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid gold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 22px;
+  color: gold;
+}
+.logo-heart {
+  font-size: 28px;
+  animation: heartbeat 1.4s infinite;
+}
+.logo-text {
+  font-size: 18px;
+  color: #ffd6e8;
+  font-style: italic;
+}
+
+/* ROSE PETALS */
+.petal {
+  position: fixed;
+  top: -10vh;
+  font-size: 28px;
+  color: #ffb6c1;
+  animation: fallPetals linear infinite;
+  opacity: 0.9;
+}
+@keyframes fallPetals {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- FLOATING HEARTS -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+  <h1>Soha ❤️</h1>
+
+  <div class="typewriter">
+    You are my happiness, my peace, my forever.
+  </div>
+
+  <button id="yesBtn" onclick="openSurprise()">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<!-- SURPRISE PAGE -->
+<div id="surprisePage">
+
+  <div id="tapText" onclick="showFinal()">Tap to Open Your Surprise 💝</div>
+
+  <div id="finalMessage">
+
+    Soha😘<br><br>
+
+    From the moment you walked into my life, everything felt softer, warmer, brighter.<br><br>
+
+    Your smile is my sunrise, your laughter is my favorite melody, and your love is my greatest gift.<br><br>
+
+    Soha… you are not just part of my world — you are the reason it feels beautiful.<br><br>
+
+    On this special day, under a sky full of dreams and a heart full of love,<br>
+    I have just one question for the girl who makes my heart race…<br><br>
+
+    <span class="valentineAsk">Will you be my Valentine?</span>
+
+    <span class="signature">— Yours forever, Imran</span>
+
+    <div class="logo-wrap">
+      <div class="logo-circle">S</div>
+      <div class="logo-heart">♥</div>
+      <div class="logo-circle">I</div>
+      <div class="logo-text">Forever Connected</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* NO BUTTON FLOATING ANIMATION */
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 150);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+setInterval(moveNoButton, 200);
+
+/* YES BUTTON ACTION */
+function openSurprise() {
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("surprisePage").style.display = "flex";
+  noBtn.style.display = "none";
+
+  /* Add falling rose petals */
+  for (let i = 0; i < 25; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+  }
+}
+
+function showFinal() {
+  document.getElementById("tapText").style.display = "none";
+  document.getElementById("finalMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
